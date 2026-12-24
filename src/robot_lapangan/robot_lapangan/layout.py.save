@@ -1,0 +1,18 @@
+FINISH_BALLS = [(0.60, -0.63), (0.60, -0.55), (0.60, -0.47)]
+BOXES = [
+    {'name': 'blue_1',   'x': -0.40, 'y': -0.40, 'color': 'lue',  'trigger': 'near'},
+    {'name': 'green_1',  'x': -0.15, 'y': -0.68, 'color': 'green', 'trigger': 'near'},
+    {'name': 'blue_fin', 'x': 0.66,  'y': -0.55, 'color': 'blue',  'trigger': 'finish'},
+]
+LABEL = {'blue': 'Biru', 'green': 'Hijau'}
+
+START = (0.55, -0.33, math.pi / 2)
+
+# Jalur = 4 ruas lurus/berkelok. 'dir' = arah hadap robot saat melewati gerbang.
+LEGS = [
+    {'pts': [(0.55, -0.33)] + R_GATES + [(0.55, 0.55)],   'dir': (0, 1)},
+    {'pts': [(0.55, 0.55)] + T_GATES + [(-0.50, 0.55)],   'dir': (-1, 0)},
+    {'pts': [(-0.50, 0.55)] + L_GATES + [(-0.55, -0.55)], 'dir': (0, -1)},
+    {'pts': [(-0.55, -0.55), (0.45, -0.55)],              'dir': (1, 0)},
+]
+WAYPOINTS = [p for leg in LEGS for p in leg['pts']]
